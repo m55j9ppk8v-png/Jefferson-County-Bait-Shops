@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jefferson County Florida Live Bait Shops</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .info-banner {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .info-banner p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .search-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        #searchInput {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #searchInput:focus {
+            border-color: #764ba2;
+        }
+        
+        .shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            animation: fadeIn 1.5s ease-in;
+        }
+        
+        .shop-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .shop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .shop-card.featured {
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .shop-name {
+            color: #667eea;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .shop-info {
+            color: #555;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: start;
+        }
+        
+        .shop-info strong {
+            min-width: 80px;
+            color: #333;
+        }
+        
+        .shop-info a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .shop-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+        
+        .featured-badge {
+            background: #4CAF50;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .country-store-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+            display: inline-block;
+            margin-left: 5px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .shops-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎣 Jefferson County Live Bait Shops</h1>
+            <p class="subtitle">Your guide to bait shops in Monticello & North Florida</p>
+        </header>
+        
+        <div class="info-banner">
+            <p>🌲 Jefferson County is home to excellent freshwater fishing spots! These local shops serve anglers heading to area lakes, rivers, and ponds in the heart of North Florida.</p>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by name, location, or services...">
+        </div>
+        
+        <div class="shops-grid" id="shopsGrid"></div>
+    </div>
+
+    <script>
+        const shops = [
+            {
+                name: "Boland's Country Store & Bait",
+                address: "12197 Gamble Rd, Monticello, FL 32344",
+                phone: "(850) 997-4056",
+                city: "Monticello",
+                services: ["Live Bait", "Fishing Tackle", "Country Store", "Local Supplies"],
+                pricing: "Call for current prices",
+                website: null,
+                type: "Country Store",
+                featured: true,
+                description: "Classic country store featuring live bait and fishing tackle along with local goods and supplies."
+            },
+            {
+                name: "Trophy Creek Outfitters",
+                address: "Monticello, FL",
+                phone: "Call for info",
+                city: "Monticello",
+                services: ["Live Bait", "Tackle", "Outdoor Gear", "Fishing Supplies"],
+                pricing: "Call for current prices",
+                website: null,
+                type: "Outdoor Shop",
+                featured: false,
+                description: "Full-service outdoor and bait & tackle shop serving the Monticello area."
+            },
+            {
+                name: "The Jefferson Store",
+                address: "Jefferson County, FL",
+                phone: "Call for info",
+                city: "Jefferson County",
+                services: ["Live Bait", "General Store", "Local Goods"],
+                pricing: "Call for current prices",
+                website: null,
+                type: "General Store",
+                featured: false,
+                description: "Local general store that carries live bait for area anglers."
+            }
+        ];
+
+        function renderShops(filteredShops) {
+            const grid = document.getElementById('shopsGrid');
+            grid.innerHTML = '';
+            
+            filteredShops.forEach(shop => {
+                const card = document.createElement('div');
+                card.className = 'shop-card' + (shop.featured ? ' featured' : '');
+                card.innerHTML = `
+                    ${shop.featured ? '<div class="featured-badge">✨ Featured</div>' : ''}
+                    ${shop.type === 'Country Store' ? '<div class="country-store-badge">🏪 Country Store</div>' : ''}
+                    <div class="shop-name">${shop.name}</div>
+                    ${shop.description ? `<p style="color: #666; margin-bottom: 15px; font-size: 0.95em; line-height: 1.5;">${shop.description}</p>` : ''}
+                    <div class="shop-info">
+                        <strong>Address:</strong>
+                        <span><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.address)}" target="_blank">${shop.address}</a></span>
+                    </div>
+                    <div class="shop-info">
+                        <strong>Phone:</strong>
+                        <span>${shop.phone.includes('(') ? `<a href="tel:${shop.phone.replace(/[^0-9]/g, '')}">${shop.phone}</a>` : shop.phone}</span>
+                    </div>
+                    <div class="shop-info">
+                        <strong>Type:</strong>
+                        <span>${shop.type}</span>
+                    </div>
+                    <div class="shop-info">
+                        <strong>Pricing:</strong>
+                        <span style="color: #764ba2; font-style: italic;">${shop.pricing}</span>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        ${shop.services.map(service => `<span class="tag">${service}</span>`).join('')}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = shops.filter(shop => 
+                shop.name.toLowerCase().includes(searchTerm) ||
+                shop.address.toLowerCase().includes(searchTerm) ||
+                shop.city.toLowerCase().includes(searchTerm) ||
+                shop.type.toLowerCase().includes(searchTerm) ||
+                shop.services.some(service => service.toLowerCase().includes(searchTerm)) ||
+                (shop.description && shop.description.toLowerCase().includes(searchTerm))
+            );
+            renderShops(filtered);
+        });
+
+        renderShops(shops);
+    </script>
+</body>
+</html>
